@@ -7,6 +7,7 @@ import type {
   FunctionFragment,
   Result,
   Interface,
+  AddressLike,
   ContractRunner,
   ContractMethod,
   Listener,
@@ -19,36 +20,58 @@ import type {
   TypedContractMethod,
 } from "../common";
 
-export interface FHECounterInterface extends Interface {
+export interface FHECoinFlipInterface extends Interface {
   getFunction(
-    nameOrSignature: "decrement" | "getCount" | "increment" | "protocolId"
+    nameOrSignature:
+      | "getFlipCount"
+      | "getHistory"
+      | "getLatestResult"
+      | "protocolId"
+      | "submitResult"
   ): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "decrement",
-    values: [BytesLike, BytesLike]
+    functionFragment: "getFlipCount",
+    values: [AddressLike]
   ): string;
-  encodeFunctionData(functionFragment: "getCount", values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "increment",
-    values: [BytesLike, BytesLike]
+    functionFragment: "getHistory",
+    values: [AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getLatestResult",
+    values: [AddressLike]
   ): string;
   encodeFunctionData(
     functionFragment: "protocolId",
     values?: undefined
   ): string;
+  encodeFunctionData(
+    functionFragment: "submitResult",
+    values: [BytesLike, BytesLike]
+  ): string;
 
-  decodeFunctionResult(functionFragment: "decrement", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "getCount", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "increment", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "getFlipCount",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "getHistory", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "getLatestResult",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "protocolId", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "submitResult",
+    data: BytesLike
+  ): Result;
 }
 
-export interface FHECounter extends BaseContract {
-  connect(runner?: ContractRunner | null): FHECounter;
+export interface FHECoinFlip extends BaseContract {
+  connect(runner?: ContractRunner | null): FHECoinFlip;
   waitForDeployment(): Promise<this>;
 
-  interface: FHECounterInterface;
+  interface: FHECoinFlipInterface;
 
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
@@ -87,46 +110,43 @@ export interface FHECounter extends BaseContract {
     event?: TCEvent
   ): Promise<this>;
 
-  decrement: TypedContractMethod<
-    [inputEuint32: BytesLike, inputProof: BytesLike],
-    [void],
-    "nonpayable"
-  >;
+  getFlipCount: TypedContractMethod<[user: AddressLike], [bigint], "view">;
 
-  getCount: TypedContractMethod<[], [string], "view">;
+  getHistory: TypedContractMethod<[user: AddressLike], [string[]], "view">;
 
-  increment: TypedContractMethod<
-    [inputEuint32: BytesLike, inputProof: BytesLike],
-    [void],
-    "nonpayable"
-  >;
+  getLatestResult: TypedContractMethod<[user: AddressLike], [string], "view">;
 
   protocolId: TypedContractMethod<[], [bigint], "view">;
+
+  submitResult: TypedContractMethod<
+    [resultEncrypted: BytesLike, proof: BytesLike],
+    [void],
+    "nonpayable"
+  >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment
   ): T;
 
   getFunction(
-    nameOrSignature: "decrement"
-  ): TypedContractMethod<
-    [inputEuint32: BytesLike, inputProof: BytesLike],
-    [void],
-    "nonpayable"
-  >;
+    nameOrSignature: "getFlipCount"
+  ): TypedContractMethod<[user: AddressLike], [bigint], "view">;
   getFunction(
-    nameOrSignature: "getCount"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: "getHistory"
+  ): TypedContractMethod<[user: AddressLike], [string[]], "view">;
   getFunction(
-    nameOrSignature: "increment"
-  ): TypedContractMethod<
-    [inputEuint32: BytesLike, inputProof: BytesLike],
-    [void],
-    "nonpayable"
-  >;
+    nameOrSignature: "getLatestResult"
+  ): TypedContractMethod<[user: AddressLike], [string], "view">;
   getFunction(
     nameOrSignature: "protocolId"
   ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "submitResult"
+  ): TypedContractMethod<
+    [resultEncrypted: BytesLike, proof: BytesLike],
+    [void],
+    "nonpayable"
+  >;
 
   filters: {};
 }
