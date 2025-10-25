@@ -1,19 +1,23 @@
-# FHEVM React Template
+# FHEVM Coin Flip dApp
 
-A minimal React frontend template for building FHEVM-enabled decentralized applications (dApps). This template provides a simple development interface for interacting with FHEVM smart contracts, specifically the `FHECounter.sol` contract.
+A minimal React decentralized application (dApp) for interacting with **FHEVM-enabled smart contracts**.  
+This dApp allows users to submit and track **encrypted coin flip results** via the `FHECoinFlip.sol` contract.
 
 ## 🚀 What is FHEVM?
 
 FHEVM (Fully Homomorphic Encryption Virtual Machine) enables computation on encrypted data directly on Ethereum. This template demonstrates how to build dApps that can perform computations while keeping data private.
 
-## ✨ Features
+## Features
 
-- **🔐 FHEVM Integration**: Built-in support for fully homomorphic encryption
-- **⚛️ React + Next.js**: Modern, performant frontend framework
-- **🎨 Tailwind CSS**: Utility-first styling for rapid UI development
-- **🔗 RainbowKit**: Seamless wallet connection and management
-- **🌐 Multi-Network Support**: Works on both Sepolia testnet and local Hardhat node
-- **📦 Monorepo Structure**: Organized packages for SDK, contracts, and frontend
+- React + TypeScript frontend for FHEVM dApps.
+- Integration with **FHEVM SDK** for Fully Homomorphic Encryption.
+- Interact with the `FHECoinFlip` contract:
+  - Submit encrypted coin flip results (win = 1, lose = 0).
+  - View your encrypted flip history.
+  - Get the latest flip result.
+  - Track the total number of flips submitted by each user.
+- Ensures **privacy**: only the submitting user and the contract can decrypt results.
+- Preconfigured with **Hardhat** for local testing using FHEVM mock environment.
 
 ## 📋 Prerequinextjss
 
@@ -124,7 +128,7 @@ For more details, see the [MetaMask development guide](https://docs.metamask.io/
 This template uses a monorepo structure with three main packages:
 
 ```
-fhevm-react-template/
+fhevm-coin-flip/
 ├── packages/
 │   ├── fhevm-hardhat-template/    # Smart contracts & deployment
 │   ├── fhevm-sdk/                 # FHEVM SDK package
@@ -134,8 +138,8 @@ fhevm-react-template/
 
 ### Key Components
 
-#### 🔗 FHEVM Integration (`packages/nextjs/hooks/fhecounter-example/`)
-- **`useFHECounterWagmi.tsx`**: Example hook demonstrating FHEVM contract interaction
+#### 🔗 FHEVM Integration (`packages/nextjs/hooks`)
+- **`useFHECoinFlipWagmi.tsx`**: Example hook demonstrating FHEVM contract interaction
 - Essential hooks for FHEVM-enabled smart contract communication
 - Easily copyable to any FHEVM + React project
 

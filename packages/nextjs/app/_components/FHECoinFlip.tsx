@@ -187,6 +187,7 @@ export const FHECoinFlip = () => {
                   {fheDice.history.length > 0 ? (
                     fheDice.history.map((flip, idx) => {
                       const decrypted = Number(fheDice.results?.[flip]);
+                      console.log(Number.isNaN(decrypted))
                       return (
                         <div
                           key={idx}
@@ -194,7 +195,7 @@ export const FHECoinFlip = () => {
                         >
                           <span>{idx + 1}.</span>
                           <span>
-                            {decrypted !== undefined ? (decrypted === 1 ? "✅ Win" : "❌ Lose") : "🔒 Encrypted"}
+                            {Number.isNaN(decrypted) ?  "🔒 Encrypted" : (decrypted === 1 ? "✅ Win" : "❌ Lose")}
                           </span>
                         </div>
                       );
